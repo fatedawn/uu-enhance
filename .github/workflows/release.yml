@@ -26,6 +26,8 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TAG }}
 
       # tag（去掉 v）必须等于 app.h 里的 UURE_VERSION，否则安装器的更新检查会对不上
       - name: 校验版本号与 tag 一致
